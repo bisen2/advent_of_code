@@ -2,9 +2,6 @@
 open FParsec
 open Util
 
-let sampleFile1 = "../../data/2026/sample/Day2_1.txt"
-let sampleFile2 = "../../data/2026/sample/Day2_2.txt"
-let sampleFile3 = "../../data/2026/sample/Day2_3.txt"
 let actualFile = "../../data/2026/actual/Day2.txt"
 
 let instructionParser : Parser<_,unit> =
@@ -19,16 +16,6 @@ let instructionParser : Parser<_,unit> =
   (pchar 'b' >>% 4u)
   <|>
   (pchar 'v' >>% 5u)
-
-let translateInstr x =
-  match x with
-  | 0u -> "r"
-  | 1u -> "o"
-  | 2u -> "y"
-  | 3u -> "g"
-  | 4u -> "b"
-  | 5u -> "v"
-  | _ -> failwith "Unexpected"
 
 let programParser = many instructionParser
 
@@ -64,7 +51,6 @@ module Part2 =
 
   let sortProgram instructions =
     let rec sortImpl pos unsorted sorted =
-      // printfn "Pos: %A, Unsorted: %A, Sorted: %A" pos (translate unsorted) (translate sorted)
       match unsorted with
       | [] -> sorted
       | _ ->
